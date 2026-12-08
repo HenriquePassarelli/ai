@@ -14,10 +14,15 @@ Create focused, portable agent skills. Choose the smallest structure that suppor
 3. Write `SKILL.md` with YAML frontmatter containing a kebab-case `name` matching the directory and a `description` that states both what the skill does and when to use it. Keep the main instructions concise and actionable.
 4. For each supporting resource, link it from `SKILL.md` and explain when to use it. Resolve paths relative to the skill directory. Keep credentials, private data, machine-specific paths, and organization-specific assumptions out of shared examples.
 5. If scripts are needed, follow the repository's existing guidance for scripts and tests. Document runtime requirements, dependencies, setup, usage, and expected side effects. Isolate dependencies where appropriate and avoid committing generated environments.
-6. Validate frontmatter, names, links, and the chosen structure using an available skill validator. Exercise relevant workflows and scripts as appropriate, and report any checks not performed. Account for differences between target runtimes rather than assuming universal compatibility.
+6. Run the [bundled validator](references/validation.md) and exercise relevant workflows and scripts. Check runtime-specific features in each target runtime; static validation does not guarantee discovery or behavior.
 
 ## Structure examples
 
 Minimal: `skill-name/SKILL.md`.
 
 Extended: `skill-name/SKILL.md` plus only the needed `references/`, `scripts/`, or `assets/` directories. Place detailed or situational information in linked resources so the main instructions remain easy to follow.
+
+## References
+
+- [Format and compatibility](references/format.md): Read when selecting frontmatter, directories, or runtime-specific extensions. Contains the shared format, variants, and Codex/Claude differences.
+- [Validation](references/validation.md): Read when checking a skill. Contains setup, commands, checks, and limitations of the bundled validator.

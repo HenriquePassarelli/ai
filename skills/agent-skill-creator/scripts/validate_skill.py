@@ -77,8 +77,6 @@ def validate(path):
         warnings.append(f"nonstandard frontmatter field: {field}; verify target runtime support")
     if not "\n".join(lines[end + 1:]).strip():
         errors.append("Markdown instructions must not be empty")
-    if (path / "agents" / "openai.yaml").exists():
-        warnings.append("agents/openai.yaml is Codex-specific; contents are not validated")
     return errors, warnings
 
 

@@ -1,6 +1,6 @@
 # Skill format and compatibility
 
-The [Agent Skills specification](https://agentskills.io/specification) defines a common format; [Codex](https://learn.chatgpt.com/docs/build-skills) and [Claude Code](https://code.claude.com/docs/en/skills) document support for it. This is a portable starting point, not a guarantee of identical discovery, permissions, invocation, or execution across runtimes.
+The [Agent Skills specification](https://agentskills.io/specification) defines a common format. This is a portable starting point, not a guarantee of identical discovery, permissions, invocation, or execution across runtimes.
 
 ## Frontmatter
 
@@ -26,7 +26,7 @@ metadata:
 | `metadata` | Optional mapping of string keys to string values. |
 | `allowed-tools` | Optional space-delimited string; experimental and support varies. |
 
-Use only `name` and `description` when optional fields add no value. Claude Code accepts extra fields such as `context`, `agent`, `disable-model-invocation`, and `hooks`; these are runtime-specific and cannot be assumed to work elsewhere. Codex can use optional `agents/openai.yaml` for UI, policy, and dependencies; it is not a shared frontmatter field. Do not depend on either extension for portable behavior without runtime verification.
+Use only `name` and `description` when optional fields add no value. Some runtimes support additional frontmatter or configuration files. Treat those as optional extensions: document their effects, preserve a useful common core, and verify behavior in each intended runtime.
 
 ## Shapes
 
@@ -37,14 +37,13 @@ example-skill/
 ├── SKILL.md                  # always required
 ├── references/               # optional, on-demand documentation
 ├── scripts/                  # optional, executable helpers
-├── assets/                   # optional, templates or other resources
-└── agents/openai.yaml        # optional, Codex-specific metadata
+└── assets/                   # optional, templates or other resources
 ```
 
 Other files and directories are possible; document their purpose. Link supporting material from `SKILL.md` with paths relative to the skill directory. Explain dependencies, permissions, setup, and how to verify scripts. Avoid assuming the same shell, tool permissions, or network access across hosts.
 
 ## Discovery and compatibility checks
 
-- Codex discovers project skills under `.agents/skills/`; Claude Code uses `.claude/skills/`. Consult each tool's documentation for user, plugin, and other discovery locations and precedence. A repository's `skills/` directory alone is not automatically discovered by both.
+- Consult each target runtime's documentation for skill discovery locations, installation, and precedence. A repository's `skills/` directory alone does not guarantee automatic discovery.
 - First run [local validation](validation.md); then install or link the skill in each intended runtime, verify it appears, invoke it, and exercise any scripts and optional features. Record versions and limitations.
 - A runtime may accept a broader format than the common specification or ignore fields. A static pass verifies only the documented checks; it does not prove discovery, model behavior, permission enforcement, or compatibility with every agent.

@@ -14,7 +14,7 @@ python3 -m venv .venv
 
 On Windows use `.venv\Scripts\python.exe` instead. To check another skill, replace the last argument with its directory. Exit status is 0 for a valid common-format skill, 1 for validation errors, and 2 for usage or dependency errors. Warnings do not fail validation.
 
-The validator checks YAML parsing, required fields and types, name syntax and directory match, field lengths, optional field types, and empty Markdown body. It warns about unknown frontmatter fields and `agents/openai.yaml`, which may be runtime-specific. It does not check referenced files, script behavior, all vendor schemas, or installation. Review and test those separately.
+The validator checks YAML parsing, required fields and types, name syntax and directory match, field lengths, optional field types, and empty Markdown body. It warns about frontmatter fields outside the common format. It does not check referenced files, script behavior, runtime-specific schemas or configuration files, or installation. Review and test those separately.
 
 The [official skills-ref reference validator](https://github.com/agentskills/agentskills/tree/main/skills-ref) is another useful check; its authors describe it as demonstration software. Neither validator guarantees acceptance by every agent or that a skill will trigger correctly. See [format and compatibility](format.md) for runtime checks.
 

@@ -24,5 +24,5 @@ Extended: `skill-name/SKILL.md` plus only the needed `references/`, `scripts/`, 
 
 ## References
 
-- [Format and compatibility](references/format.md): Read when selecting frontmatter, directories, or runtime-specific extensions. Contains the shared format, variants, and Codex/Claude differences.
+- [Format and compatibility](references/format.md): Read when selecting frontmatter, directories, or optional extensions. Contains the shared format, variants, and compatibility checks.
 - [Validation](references/validation.md): Read when checking a skill. Contains setup, commands, checks, and limitations of the bundled validator.
